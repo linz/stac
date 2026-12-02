@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/linz/stac/compare/v0.1.3...v0.1.4) (2026-12-02)
+
+
+### Features
+
+* add offshore-islands region TDE-2275 ([#354](https://github.com/linz/stac/issues/354)) ([e4dab8c](https://github.com/linz/stac/commit/e4dab8c0353e314e502d856f77164599ca2ce27a))
+
 ## [0.1.3](https://github.com/linz/stac/compare/v0.1.2...v0.1.3) (2026-11-27)
 
 
