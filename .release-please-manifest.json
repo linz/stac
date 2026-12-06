@@ -3,6 +3,7 @@
   "extensions/aerial-photo": "0.1.3",
   "extensions/camera": "0.1.3",
   "extensions/film": "0.1.3",
+  "extensions/flood": "0.1.4",
   "extensions/historical-imagery": "0.1.3",
   "extensions/linz": "0.1.4",
   "extensions/quality": "0.1.3",

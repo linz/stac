@@ -21,6 +21,9 @@
     "extensions/film": {
       "component": "film"
     },
+    "extensions/flood": {
+      "component": "flood"
+    },
     "extensions/historical-imagery": {
       "component": "historical-imagery"
     },
