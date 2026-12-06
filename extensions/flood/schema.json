@@ -1,0 +1,197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://stac.linz.govt.nz/_STAC_VERSION_/flood/schema.json",
+  "title": "Flood Extension",
+  "description": "STAC Flood Extension for STAC Items and STAC Collections.",
+  "oneOf": [
+    {
+      "$comment": "This is the schema for STAC Items.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/stac_extensions"
+        },
+        {
+          "type": "object",
+          "required": ["type", "properties", "assets"],
+          "properties": {
+            "type": {
+              "const": "Feature"
+            },
+            "properties": {
+              "$ref": "#/definitions/fields"
+            },
+            "assets": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/fields"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$comment": "This is the schema for STAC Collections.",
+      "type": "object",
+      "allOf": [
+        {
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "const": "Collection"
+            }
+          }
+        },
+        {
+          "$ref": "#/definitions/stac_extensions"
+        },
+        {
+          "required": ["flood:modelling_project_name", "flood:model"]
+        },
+        {
+          "$ref": "#/definitions/fields"
+        },
+        {
+          "properties": {
+            "summaries": {
+              "$ref": "#/definitions/summaries"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "stac_extensions": {
+      "type": "object",
+      "required": ["stac_extensions"],
+      "properties": {
+        "stac_extensions": {
+          "type": "array",
+          "contains": {
+            "const": "https://stac.linz.govt.nz/_STAC_VERSION_/flood/schema.json"
+          }
+        }
+      }
+    },
+    "aep_percent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "temporal_coverage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "climate_scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fields": {
+      "type": "object",
+      "properties": {
+        "flood:modelling_project_name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "flood:model": {
+          "type": "object",
+          "properties": {
+            "software": {
+              "type": "string",
+              "minLength": 1
+            },
+            "topography": {
+              "type": "string",
+              "minLength": 1
+            },
+            "purpose": {
+              "type": "string",
+              "minLength": 1
+            },
+            "purpose_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "is_calibrated": {
+              "type": "boolean"
+            },
+            "calibration_notes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "is_validated": {
+              "type": "boolean"
+            },
+            "validation_method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assumptions_and_known_limitations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hydraulic_feature_gaps": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "flood:aep_percent": {
+          "$ref": "#/definitions/aep_percent"
+        },
+        "flood:temporal_coverage": {
+          "$ref": "#/definitions/temporal_coverage"
+        },
+        "flood:climate_scenario": {
+          "$ref": "#/definitions/climate_scenario"
+        },
+        "flood:output_type": {
+          "$ref": "#/definitions/output_type"
+        }
+      },
+      "patternProperties": {
+        "^(?!flood:)": {}
+      },
+      "additionalProperties": false
+    },
+    "summaries": {
+      "type": "object",
+      "properties": {
+        "flood:aep_percent": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/aep_percent"
+          }
+        },
+        "flood:temporal_coverage": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/temporal_coverage"
+          }
+        },
+        "flood:climate_scenario": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/climate_scenario"
+          }
+        },
+        "flood:output_type": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/output_type"
+          }
+        }
+      }
+    }
+  }
+}

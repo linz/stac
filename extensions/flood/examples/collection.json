@@ -1,0 +1,72 @@
+{
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac.linz.govt.nz/_STAC_VERSION_/linz/schema.json",
+    "https://stac.linz.govt.nz/_STAC_VERSION_/flood/schema.json",
+    "https://stac-extensions.github.io/file/v2.0.0/schema.json"
+  ],
+  "type": "Collection",
+  "id": "01KBV8Z6Q4M2X7N3R5T9W1Y0AC",
+  "title": "Waitara River",
+  "description": "Flood model outputs from the Waitara River modelling project.",
+  "license": "CC-BY-4.0",
+  "linz:lifecycle": "completed",
+  "linz:security_classification": "unclassified",
+  "linz:geospatial_category": "flood-map",
+  "linz:region": "taranaki",
+  "linz:slug": "waitara-river",
+  "linz:geographic_description": "Waitara River",
+  "providers": [
+    {
+      "name": "Water Technology",
+      "roles": ["producer"]
+    },
+    {
+      "name": "Taranaki Regional Council",
+      "roles": ["licensor"]
+    },
+    {
+      "name": "Ministries for Cities, Environment, Regions and Transport",
+      "roles": ["processor"]
+    },
+    {
+      "name": "Toitū Te Whenua Land Information New Zealand",
+      "roles": ["host"]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [[174.0635656, -39.3131645, 174.7899335, -38.9161594]]
+    },
+    "temporal": {
+      "interval": [[null, null]]
+    }
+  },
+  "flood:modelling_project_name": "Waitara River",
+  "flood:model": {
+    "software": "TUFLOW HPC 2023-03-AE",
+    "topography": "Taranaki LiDAR 1m DEM (2021)",
+    "purpose": "Unknown",
+    "purpose_description": "MfE Funded NbS project",
+    "validation_method": "Methodology peer reviewed. Sensitivity analysis for the 1% AEP event with ±20% losses and ±20% Manning's n roughness.",
+    "assumptions_and_known_limitations": "For New Plymouth and other major townships, use these results for river flooding only. Stormwater drainage is underrepresented in Waitara, including behind stopbanks.",
+    "hydraulic_feature_gaps": "The model includes a limited number of instream structures, most represented directly in the terrain."
+  },
+  "summaries": {
+    "flood:aep_percent": [1],
+    "flood:temporal_coverage": ["Baseline"],
+    "flood:output_type": ["Flood extent"]
+  },
+  "links": [
+    {
+      "href": "./collection.json",
+      "rel": "self",
+      "type": "application/json"
+    },
+    {
+      "href": "./item.json",
+      "rel": "item",
+      "type": "application/geo+json"
+    }
+  ]
+}

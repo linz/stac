@@ -1,0 +1,52 @@
+{
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac.linz.govt.nz/_STAC_VERSION_/linz/schema.json",
+    "https://stac.linz.govt.nz/_STAC_VERSION_/flood/schema.json",
+    "https://stac-extensions.github.io/file/v2.0.0/schema.json"
+  ],
+  "type": "Feature",
+  "id": "waitara-river_4350a993-a79b-45db-a2f1-c402f7674cf9",
+  "collection": "01KBV8Z6Q4M2X7N3R5T9W1Y0AC",
+  "bbox": [174.0635656, -39.3131645, 174.7899335, -38.9161594],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [174.7899335, -39.3131645],
+        [174.7899335, -38.9161594],
+        [174.0635656, -38.9161594],
+        [174.0635656, -39.3131645],
+        [174.7899335, -39.3131645]
+      ]
+    ]
+  },
+  "properties": {
+    "datetime": "2026-12-03T08:03:47Z",
+    "flood:aep_percent": 1,
+    "flood:temporal_coverage": "Baseline"
+  },
+  "links": [
+    {
+      "href": "./item.json",
+      "rel": "self",
+      "type": "application/geo+json"
+    },
+    {
+      "href": "./collection.json",
+      "rel": "collection",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "extent": {
+      "href": "./waitara-river_4350a993-a79b-45db-a2f1-c402f7674cf9.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": ["data"],
+      "flood:output_type": "Flood extent",
+      "file:checksum": "12200ef0865e2af64c5940e708f7af1a53e21e5a2d9983b86f47a9212515cf9a2bbb",
+      "created": "2026-12-03T08:03:47Z",
+      "updated": "2026-12-03T08:03:47Z"
+    }
+  }
+}
