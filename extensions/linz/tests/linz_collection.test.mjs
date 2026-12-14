@@ -200,6 +200,18 @@ describe('LINZ collection', { timeout: DefaultTimeoutMillis }, () => {
     assert.equal(valid, true, JSON.stringify(validate.errors));
   });
 
+  it("Collection with 'point-cloud' geospatial category should pass validation", async () => {
+    // given
+    const example = JSON.parse(await fs.readFile(examplePath));
+    example['linz:geospatial_category'] = 'point-cloud';
+
+    // when
+    const valid = validate(example);
+
+    // then
+    assert.equal(valid, true, JSON.stringify(validate.errors));
+  });
+
   it("Collection with incorrect 'linz:geospatial_category' value should fail validation", async () => {
     // given
     const example = JSON.parse(await fs.readFile(examplePath));
