@@ -5,7 +5,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: stella-mcgann/action-typescript@43d131c61d510bfe0f4f70a31da1f5ed80b87570 # TEMP check-latest test
+      - uses: actions/checkout@v5 # TEMP: needed for local action
+      - uses: ./.github/actions/action-typescript # TEMP check-latest test
         with:
           node-version: 26.x
           check-latest: true
