@@ -1,24 +1,24 @@
-name: "Yarn, Typescript & NPM"
-description: "Build, Lint and Test a typescript package"
+name: 'Yarn, Typescript & NPM'
+description: 'Build, Lint and Test a typescript package'
 inputs:
   registry-url:
-    description: "Registry to use NPM or github"
+    description: 'Registry to use NPM or github'
     required: false
-    default: "https://registry.npmjs.org"
+    default: 'https://registry.npmjs.org'
   package-manager:
-    description: "Package manager to use yarn or npm"
+    description: 'Package manager to use yarn or npm'
     required: false
-    default: "npm"
-  node-version: 
+    default: 'npm'
+  node-version:
     description: 'Which version of NodeJS to use'
-    required:  false
-    default: "24.x"
+    required: false
+    default: '24.x'
   check-latest:
     description: 'Check for the latest available Node.js version matching node-version instead of using the version cached on the runner'
     required: false
-    default: "false"
+    default: 'false'
 runs:
-  using: "composite"
+  using: 'composite'
   steps:
     - uses: actions/checkout@v5
       with:
@@ -32,8 +32,8 @@ runs:
         registry-url: ${{ inputs.registry-url }}
         cache: ${{ inputs.package-manager }}
 
-    - name: "Install"
-      shell: "bash"
+    - name: 'Install'
+      shell: 'bash'
       run: |
         if [ "${{ inputs.package-manager }}" == "yarn" ]; then
           yarn install --frozen-lockfile --check-files
@@ -45,9 +45,9 @@ runs:
         fi
 
     - run: npm run build --if-present
-      shell: "bash"
+      shell: 'bash'
     - run: npm run lint --if-present
-      shell: "bash"
+      shell: 'bash'
     - run: |
         changes=$(git status --porcelain)
         if [ -n "$changes" ]; then
@@ -56,6 +56,6 @@ runs:
           echo "$changes"
           exit 1
         fi
-      shell: "bash"
+      shell: 'bash'
     - run: npm run test --if-present
-      shell: "bash"
+      shell: 'bash'
