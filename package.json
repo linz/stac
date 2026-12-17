@@ -20,6 +20,6 @@
     "stac-node-validator": "^2.0.0"
   },
   "engines": {
-    "node": "^24.11.0"
+    "node": "^26.15.0"
   }
 }
