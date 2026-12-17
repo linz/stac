@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/linz/stac/compare/linz-v0.1.4...linz-v0.1.5) (2026-12-17)
+
+
+### Features
+
+* add pointcloud to the schema as a geospatial category TDE-2326 ([#359](https://github.com/linz/stac/issues/359)) ([e822d99](https://github.com/linz/stac/commit/e822d99af2f2bb739771eb815b8be0d30b972a9e))
+
 ## [0.1.4](https://github.com/linz/stac/compare/linz-v0.1.3...linz-v0.1.4) (2026-12-02)
 
 
