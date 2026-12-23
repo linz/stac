@@ -1,0 +1,83 @@
+{
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac.linz.govt.nz/_STAC_VERSION_/linz/schema.json",
+    "https://stac.linz.govt.nz/_STAC_VERSION_/flood/schema.json",
+    "https://stac-extensions.github.io/file/v2.0.0/schema.json"
+  ],
+  "type": "Collection",
+  "id": "01KBV8Z6Q4M2X7N3R5T9W1Y0AC",
+  "title": "Pīwakawaka River",
+  "description": "Flood model outputs from Pīwakawaka River.",
+  "license": "CC-BY-4.0",
+  "links": [
+    {
+      "href": "./collection.json",
+      "rel": "self",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://www.example.com/reports/piwakawaka-river-flood-model.pdf",
+      "type": "application/pdf"
+    },
+    {
+      "href": "./item.json",
+      "rel": "item",
+      "type": "application/geo+json",
+      "file:checksum": "12201d6d7edb7a99495ab59ed7755dce4c8ff9656f51b430389ed43ee8f2799e4215",
+      "file:size": 3056
+    }
+  ],
+  "providers": [
+    {
+      "name": "Example Engineering Consultants",
+      "roles": ["producer"]
+    },
+    {
+      "name": "Example Regional Council",
+      "roles": ["licensor"]
+    },
+    {
+      "name": "Ministry for Cities, Environment, Regions and Transport",
+      "roles": ["processor"]
+    },
+    {
+      "name": "Toitū Te Whenua Land Information New Zealand",
+      "roles": ["host"]
+    }
+  ],
+  "linz:lifecycle": "completed",
+  "linz:security_classification": "unclassified",
+  "linz:geospatial_category": "flood-map",
+  "linz:region": "canterbury",
+  "linz:slug": "piwakawaka-river",
+  "linz:geographic_description": "Pīwakawaka River",
+  "flood:modelling_project_name": "Pīwakawaka River",
+  "flood:model": {
+    "software": "TUFLOW HPC 2023-03-AE",
+    "topography": "Canterbury LiDAR 1 m DEM (2023)",
+    "purpose": "Unknown",
+    "purpose_description": "Flood hazard mapping for land use planning.",
+    "is_calibrated": true,
+    "calibration_notes": "Calibrated to water levels recorded at two river gauges during the 2021 flood.",
+    "is_validated": true,
+    "validation_method": "Compared with debris marks surveyed after the 2022 flood. Most modelled levels are within 0.2 m.",
+    "assumptions_and_known_limitations": "Assumes that stopbanks do not fail. The stormwater network is not modelled.",
+    "hydraulic_feature_gaps": "Culverts less than 600 mm in diameter are not included."
+  },
+  "extent": {
+    "spatial": {
+      "bbox": [[171.842316, -43.512874, 172.104587, -43.306129]]
+    },
+    "temporal": {
+      "interval": [["2024-06-13T12:00:00Z", "2025-11-02T11:00:00Z"]]
+    }
+  },
+  "summaries": {
+    "flood:aep_percent": [1],
+    "flood:temporal_coverage": ["Baseline"]
+  },
+  "created": "2026-12-18T02:14:37Z",
+  "updated": "2026-12-18T02:14:37Z"
+}
