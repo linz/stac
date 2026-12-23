@@ -1,0 +1,83 @@
+{
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac.linz.govt.nz/_STAC_VERSION_/linz/schema.json",
+    "https://stac.linz.govt.nz/_STAC_VERSION_/flood/schema.json",
+    "https://stac-extensions.github.io/file/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "type": "Feature",
+  "id": "3f0c9a52-6d1e-4b7a-9c84-2e5b7f1d6a90",
+  "collection": "01KBV8Z6Q4M2X7N3R5T9W1Y0AC",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [172.104587, -43.512874],
+        [172.104587, -43.306129],
+        [171.842316, -43.306129],
+        [171.842316, -43.512874],
+        [172.104587, -43.512874]
+      ]
+    ]
+  },
+  "bbox": [171.842316, -43.512874, 172.104587, -43.306129],
+  "properties": {
+    "datetime": null,
+    "start_datetime": "2024-06-13T12:00:00Z",
+    "end_datetime": "2025-11-02T11:00:00Z",
+    "created": "2026-12-18T02:14:37Z",
+    "updated": "2026-12-18T02:14:37Z",
+    "processing:datetime": "2026-12-11T05:00:39Z",
+    "processing:software": {
+      "nzfm-harmonisation": "7c1e4f0b9a6d2358e1f7c40b5d9a8e2361f0c7b4",
+      "nzfm-harmonisation:implementation": "5d2b8e07f4c91a36e08d7b52c6f3a914d0e7b8c25a69f1340e8d7c6b9a2f5e13",
+      "gdal": "3.11.4"
+    },
+    "proj:code": "EPSG:2193",
+    "flood:event_probability_type": "AEP",
+    "flood:aep_percent": 1,
+    "flood:temporal_coverage": "Baseline",
+    "flood:flood_sources": ["Fluvial", "Pluvial"],
+    "flood:land_use_type": "Existing development",
+    "flood:storm_duration": 24,
+    "flood:simulation_name": "piwakawaka_1pct_AEP_24hr_baseline",
+    "flood:simulation_purpose": "Flood mapping",
+    "flood:simulation_purpose_description": "Map the area flooded in a 1% AEP event.",
+    "flood:simulation_description": "1% AEP design flood from a 24-hour storm, with the current climate and existing stopbanks."
+  },
+  "links": [
+    {
+      "href": "./item.json",
+      "rel": "self",
+      "type": "application/geo+json"
+    },
+    {
+      "href": "./collection.json",
+      "rel": "collection",
+      "type": "application/json"
+    },
+    {
+      "href": "./collection.json",
+      "rel": "parent",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "flood-extent": {
+      "href": "./piwakawaka-river_1pct-baseline_flood-extent.parquet",
+      "title": "Flood extent",
+      "type": "application/vnd.apache.parquet",
+      "roles": ["data"],
+      "license": "CC-BY-4.0",
+      "flood:extent_derivation_method": "Area where the maximum modelled depth is at least 0.05 m.",
+      "flood:extent_depth_threshold_m": 0.05,
+      "flood:extent_simplification_method": "Douglas-Peucker with a 1 m tolerance.",
+      "file:checksum": "1220a4d81c6e0f3b5297e8d1c40a6b9f2e7351d08c4f6a2b9e13d7c5804e6fb1a93c",
+      "file:size": 8431276,
+      "created": "2026-12-18T02:14:37Z",
+      "updated": "2026-12-18T02:14:37Z"
+    }
+  }
+}
