@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/linz/stac/compare/v0.1.5...v0.1.6) (2026-12-23)
+
+
+### Features
+
+* **linz:** add flood-map geospatial category TDE-2301 ([#363](https://github.com/linz/stac/issues/363)) ([fc6d445](https://github.com/linz/stac/commit/fc6d44553261a5675e5a108c6df6d288fbfc4e61))
+
 ## [0.1.5](https://github.com/linz/stac/compare/v0.1.4...v0.1.5) (2026-12-17)
 
 
